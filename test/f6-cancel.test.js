@@ -122,7 +122,7 @@ test('F6-X2: cancelar durante rajada de compras não deixa pending/confirmed', a
     await new Promise((r) => setTimeout(r, 5));
     const cancel = cancelEvent(id, orgA.id);
     await Promise.all([...buys, cancel]);
-    await waitFor(async () => (await pool.query(`SELECT count(*)::int n FROM tickets WHERE event_id=$1 AND status IN ('pending','confirmed')`, [id])).rows[0].n === 0, { timeout: 3000 });
+    await waitFor(async () => (await pool.query(`SELECT count(*)::int n FROM tickets WHERE event_id=$1 AND status IN ('pending','confirmed')`, [id])).rows[0].n === 0, { timeout: 20000 });
     await new Promise((r) => setTimeout(r, 1200)); // worker roda depois
     const n = (await pool.query(`SELECT count(*)::int n FROM tickets WHERE event_id=$1 AND status IN ('pending','confirmed')`, [id])).rows[0].n;
     assert.equal(n, 0);

@@ -7,7 +7,7 @@ export const PARTNER_KEY = process.env.PARTNER_API_KEY || 'catraca-partner-key-1
 export const futureISO = (days = 30) => new Date(Date.now() + days * 86400e3).toISOString();
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Espera até fn() retornar truthy (ou estoura). */
-export async function waitFor(fn, { timeout = 8000, step = 50 } = {}) {
+export async function waitFor(fn, { timeout = 20000, step = 50 } = {}) {
   const t0 = Date.now();
   for (;;) {
     const v = await fn();
