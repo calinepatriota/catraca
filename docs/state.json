@@ -12,9 +12,9 @@
       "latestReport": "docs/features/F2-events/reports/2026-11-30-1.md"
     },
     "F3-purchase": {
-      "status": "pending",
+      "status": "done",
       "wave": 3,
-      "latestReport": null
+      "latestReport": "docs/features/F3-purchase/reports/2026-11-30-1.md"
     },
     "F4-partner-api": {
       "status": "pending",
