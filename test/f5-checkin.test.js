@@ -98,15 +98,15 @@ test('F5-X1: acesso restrito ao dono', async () => {
   assert.equal((await get(`/organizer/events/${ev}`)).statusCode, 302);
   assert.equal((await checkin(ev, code, B)).statusCode, 404);
   assert.equal((await checkin(ev, code, PART)).statusCode, 403);
-  assert.equal((await checkin(ev, code, undefined)).statusCode, 302);
+  assert.equal((await checkin(ev, code, null)).statusCode, 302);
   assert.equal(await checked(code), false);
   assert.match((await get(`/organizer/events/${ev}`, A)).body, /id="painel"[\s\S]*id="checkin"/);
 });
 
 test('F5-X2: ingressos de F3 (vitrine e API) entram no painel e no check-in', async () => {
   const ev = await mkEvent({ capacity: 5, price: 12000 });
-  const web = await purchaseTicket({ eventId: ev, buyerEmail: part.email, cardNumber: '4000000000000002', userId: part.id });
-  const api = await purchaseTicket({ eventId: ev, buyerEmail: 'api@x.test', cardNumber: '4000000000000002' });
+  const web = await purchaseTicket({ eventId: ev, buyerEmail: part.email, cardNumber: '4000000000000001', userId: part.id });
+  const api = await purchaseTicket({ eventId: ev, buyerEmail: 'api@x.test', cardNumber: '4000000000000001' });
   await waitFor(async () => (await pool.query(`SELECT count(*)::int n FROM tickets WHERE event_id=$1 AND status='confirmed'`, [ev])).rows[0].n === 2);
   const body = (await get(`/organizer/events/${ev}`, A)).body;
   assert.match(body, /Confirmados: 2/);
