@@ -55,12 +55,6 @@ export default async function (app) {
     reply.setCookie(COOKIE, token, { httpOnly: true, path: '/', sameSite: 'lax' });
   }
 
-  // Página inicial provisória; F2 (vitrine) assume `/`.
-  app.get('/', async (req, reply) => {
-    const user = await currentUser(req);
-    return html(reply, 200, 'Início', `<h1>Catraca</h1>${user ? `<p>Olá, ${esc(user.name)}!</p>` : '<p>Bem-vindo.</p>'}`, user);
-  });
-
   app.get('/register', async (req, reply) => html(reply, 200, 'Criar conta', registerForm(), await currentUser(req)));
 
   app.post('/register', async (req, reply) => {
