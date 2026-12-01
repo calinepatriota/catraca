@@ -1,0 +1,4 @@
+# F6-cancellation — Spec
+- `cancelEvent(eventId, organizerId)` numa transação: `SELECT … FROM events WHERE id AND organizer_id FOR UPDATE`; não-dono → `not_found`; `status!='published'` → `not_cancellable`; `UPDATE events SET status='cancelled'`; `UPDATE tickets SET status='refunded' WHERE event_id AND status='confirmed'`; `UPDATE tickets SET status='cancelled' WHERE event_id AND status='pending'`. Atômico e imediato (≪10 s). O lock do evento serializa contra compras em andamento (`purchaseTicket` relê o status sob o mesmo lock).
+- Resposta tardia do gateway não afeta: o worker de F3 só atualiza `WHERE status='pending'`.
+- `POST /organizer/events/:id/cancel` com guard de organizador; seção em `manageSections` com botão "Cancelar evento" (só se published) e aviso de irreversibilidade; evento cancelado exibe "Evento cancelado".

@@ -1,0 +1,11 @@
+{
+  "updatedAt": "2026-11-30",
+  "features": {
+    "F1-auth":               { "status": "pending", "wave": 1, "latestReport": null },
+    "F2-events":             { "status": "pending", "wave": 2, "latestReport": null },
+    "F3-purchase":           { "status": "pending", "wave": 3, "latestReport": null },
+    "F4-partner-api":        { "status": "pending", "wave": 4, "latestReport": null },
+    "F5-checkin-dashboard":  { "status": "pending", "wave": 4, "latestReport": null },
+    "F6-cancellation":       { "status": "pending", "wave": 4, "latestReport": null }
+  }
+}
